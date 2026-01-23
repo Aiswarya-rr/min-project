@@ -43,8 +43,8 @@ const LoginForm = () => {
 
       const authService = new AuthService();
       await authService.login(formData.email, formData.password);
-
-      console.log("Login successful!");
+ 
+      console.log("Login successful!"); 
       router.push("/");
     } catch (err) {
       setError(err instanceof Error ? err.message : "An error occurred during login");
