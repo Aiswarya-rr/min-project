@@ -1,13 +1,13 @@
 "use client";
-
+import { toast } from "sonner";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { AuthService } from "@/app/backend/auth.service";
-import { Loader2 } from "lucide-react";
-import { useRouter } from "next/navigation"; 
+import { Loader2 } from "lucide-react"; 
 
 interface SignUpFormData {
   password: string;
@@ -27,7 +27,7 @@ const SignUpForm = () => {
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({
+    setFormData((prev: SignUpFormData) => ({
       ...prev,
       [name]: value,
     }));
@@ -52,6 +52,7 @@ const SignUpForm = () => {
       });
   
       console.log("User signed up successfully!", user);
+      toast.success("Signup successful! Check your email for confirmation.");
       router.push("/login"); 
     } catch (err) {
       setError(err instanceof Error ? err.message : "An error occurred during signup");

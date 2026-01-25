@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Loader2 } from "lucide-react";
+import supabase from "@/lib/supabase";
 
 interface LoginFormData {
   email: string;
@@ -42,10 +43,21 @@ const LoginForm = () => {
       if (!formData.password) throw new Error("Password is required");
 
       const authService = new AuthService();
-      await authService.login(formData.email, formData.password);
+      const { user } = await authService.login(formData.email, formData.password);
  
       console.log("Login successful!"); 
-      router.push("/");
+
+      const { data: profile, error: profileError } = await supabase
+        .from('profiles')
+        .select('full_name')
+        .eq('id', user.id)
+        .single();
+
+      if (profileError || !profile || !profile.full_name) {
+        router.push('/complete-profile');
+      } else {
+        router.push('/');
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "An error occurred during login");
     } finally {

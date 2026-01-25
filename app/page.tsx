@@ -1,13 +1,22 @@
-import Image from "next/image";
+"use client";
+
+import { useRouter } from "next/navigation";
+import { Button } from "@/components/ui/button";
+import Chatbot from "@/components/Chatbot";
 
 export default function Home() {
+  const router = useRouter();
+
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-       <div>
-        <h1>Home</h1>
-       </div>
-      </main>
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-100 via-white to-slate-200 px-4 py-8">
+      <div className="text-center">
+        <h1 className="text-4xl font-bold mb-4">Welcome to the Hospital App</h1>
+        <p className="text-lg text-muted-foreground">Manage your health appointments easily.</p>
+      </div>
+      <div className="fixed top-4 right-4">
+        <Button onClick={() => router.push('/profile')}>Profile</Button>
+      </div>
+      <Chatbot />
     </div>
   );
 }

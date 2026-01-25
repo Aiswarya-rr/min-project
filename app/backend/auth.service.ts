@@ -65,8 +65,18 @@ export class AuthService {
 
       if (error) throw error;
 
+      const user = data.user;
+      if (user) {
+        const { error: insertError } = await supabase
+          .from('profiles')
+          .upsert({ id: user.id, email: user.email });
+        if (insertError) {
+          console.error('Error inserting profile:', insertError);
+        }
+      }
+
       return {
-        user: data.user
+        user
       };
     } catch (error) {
       throw error;
