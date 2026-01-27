@@ -9,7 +9,7 @@ export async function POST(request: Request) {
   const { messages } = await request.json()
 
   const completion = await client.chat.completions.create({
-    model: 'openai/gpt-3.5-turbo',
+    model: 'liquid/lfm-2.5-1.2b-instruct:free',
     messages,
   })
 

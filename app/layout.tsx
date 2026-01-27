@@ -6,6 +6,9 @@ import Image from "next/image";
 import { adminBreadcrumb, adminNavigation } from "@/components/ui/navigation";
 import { UserNavWrapper } from "@/components/sidebar/user-nav-wrapper";
 import { Toaster } from "sonner";
+import { BloodDonationCard } from "@/components/BloodDonationCard";
+import { Header } from "@/components/Header";
+import GlowCursor from "@/components/CursorGlow";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,7 +33,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased cursor-none`}
       >
       {/* <SidebarComponent
           logo={<Image src="/logo.png" alt="Logo" width={100} height={100} />}
@@ -42,6 +45,9 @@ export default function RootLayout({
           {children}
         {/* </SidebarComponent>  */}
         <Toaster position="bottom-right"/>
+        <BloodDonationCard />
+        <Header />
+        <GlowCursor />
       </body>
     </html>
   );
