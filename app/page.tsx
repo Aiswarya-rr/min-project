@@ -4,11 +4,47 @@ import { Calendar, Users } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { Chatbot } from "@/components/Chatbot";
 import { AuthService } from "@/app/backend/auth.service";
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 export default function Home() {
   const router = useRouter();
   const authService = new AuthService();
+
+  const [typedText, setTypedText] = useState('');
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [loopNum, setLoopNum] = useState(0);
+  const [typingSpeed, setTypingSpeed] = useState(150);
+
+  const phrases = [
+    'Book appointments, view reports, and consult doctors online',
+    'Access your medical records anytime, anywhere',
+    'Connect with healthcare professionals instantly',
+  ];
+
+  useEffect(() => {
+    const handleTyping = () => {
+      const currentPhrase = phrases[loopNum % phrases.length];
+      
+      if (isDeleting) {
+        setTypedText(currentPhrase.substring(0, typedText.length - 1));
+        setTypingSpeed(50);
+      } else {
+        setTypedText(currentPhrase.substring(0, typedText.length + 1));
+        setTypingSpeed(100);
+      }
+
+      if (!isDeleting && typedText === currentPhrase) {
+        setTimeout(() => setIsDeleting(true), 2000);
+      } else if (isDeleting && typedText === '') {
+        setIsDeleting(false);
+        setLoopNum(loopNum + 1);
+      }
+    };
+
+    const timer = setTimeout(handleTyping, typingSpeed);
+    return () => clearTimeout(timer);
+  }, [typedText, isDeleting, loopNum, typingSpeed, phrases]);
+
   useEffect( ()=>{
     authService.getCurrentUserEmail().then((email) => {
       if (!email) {
@@ -29,14 +65,14 @@ export default function Home() {
         <div className="container mx-auto relative z-10">
           <div className="max-w-4xl mx-auto text-center">
             {/* Main Heading */}
-            <h1 className="text-3xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-white via-white/90 to-white/80 bg-clip-text text-transparent leading-tight">
+            <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-white via-white/90 to-white/80 bg-clip-text text-transparent leading-tight">
               Your Health, Our Priority
             </h1>
 
-            {/* Subheading */}
-            <p className="text-xl md:text-2xl text-white/70 mb-12 max-w-2xl mx-auto">
-              Book appointments, view reports, and consult doctors online
-               Book appointments, view reports, and consult doctors online
+            {/* Subheading with Typing Effect */}
+            <p className="text-xl md:text-2xl text-white/70 mb-12 max-w-2xl mx-auto h-16 flex items-center justify-center">
+              <span>{typedText}</span>
+              <span className="inline-block w-0.5 h-6 bg-[#fbbf24] ml-1 animate-pulse"></span>
             </p>
 
             {/* CTA Buttons */}

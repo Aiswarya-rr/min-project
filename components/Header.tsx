@@ -47,7 +47,7 @@ export function Header() {
             Home
           </a>
         
-          <a href="#" className="text-white/90 hover:text-white transition-colors">
+          <a href="/servicess" className="text-white/90 hover:text-white transition-colors">
             Services
           </a>
           <a href="/appointments" className="text-white/90 hover:text-white transition-colors">

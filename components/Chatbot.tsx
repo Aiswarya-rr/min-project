@@ -69,7 +69,7 @@ export function Chatbot() {
           </div>
 
           {/* Messages Area */}
-          <div className="flex-1 p-6 overflow-y-auto">
+          <div className="flex-1 p-6 overflow-y-auto" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
             {messages.length === 0 && (
               <>
                 {/* Bot Message */}

@@ -10,6 +10,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Switch } from "@/components/ui/switch";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import supabase from "@/lib/supabase";
+import { bloodDonorService } from "@/app/backend/blood-donors/blood-donors.service";
 
 const bloodGroups = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 
@@ -32,6 +33,13 @@ export default function BloodDonorRegister() {
         return;
       }
       setUser(user);
+
+      // Check if already registered
+      const existingDonor = await bloodDonorService.getDonor(user.id);
+      if (existingDonor) {
+        router.push('/blood-donors');
+        return;
+      }
     };
     getUser();
   }, [router]);
@@ -45,16 +53,12 @@ export default function BloodDonorRegister() {
 
     setLoading(true);
     try {
-      // Insert into blood_donors
-      const { error } = await supabase.from('blood_donors').insert({
-        id: user.id,
+      await bloodDonorService.addDonor(user.id, {
         blood_group: formData.bloodGroup,
         city: formData.city,
-        last_donated: formData.lastDonated || null,
+        last_donated: formData.lastDonated || undefined,
         available: formData.available,
       });
-
-      if (error) throw error;
 
       alert('Registered as blood donor successfully!');
       router.push('/blood-donors');

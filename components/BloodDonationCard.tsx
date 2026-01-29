@@ -1,13 +1,38 @@
 "use client"
 import { Heart, X } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import supabase from '@/lib/supabase';
+import { bloodDonorService } from '@/app/backend/blood-donors/blood-donors.service';
 
 export function BloodDonationCard() {
   const router = useRouter();
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(true); // Changed to true to show by default
+  const [isRegistered, setIsRegistered] = useState(false);
+  const [loading, setLoading] = useState(true);
 
-  if (!isVisible) return null;
+  useEffect(() => {
+    const checkRegistration = async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (user) {
+        const donor = await bloodDonorService.getDonor(user.id);
+        setIsRegistered(!!donor);
+      }
+      setLoading(false);
+    };
+    checkRegistration();
+  }, []);
+
+  if (!isVisible || loading) return null;
+
+  const buttonText = isRegistered ? 'View Donors' : 'Register as Donor';
+  const handleButtonClick = () => {
+    if (isRegistered) {
+      router.push('/blood-donors');
+    } else {
+      router.push('/blood-donor/register');
+    }
+  };
 
   return (
     <div className="fixed bottom-8 left-8 z-40 animate-bounce">
@@ -40,10 +65,10 @@ export function BloodDonationCard() {
 
           {/* Button */}
           <button
-            onClick={() => router.push('/blood-donor/register')}
+            onClick={handleButtonClick}
             className="w-full px-6 py-3 rounded-xl bg-gradient-to-r from-red-500 to-pink-600 text-white font-semibold shadow-lg shadow-red-500/50 hover:shadow-xl hover:shadow-red-500/60 hover:scale-105 transition-all duration-300"
           >
-            Register as Donor
+            {buttonText}
           </button>
         </div>
       </div>
