@@ -63,7 +63,7 @@ export default function AppointmentsPage() {
         ...doctor,
         name: doctor.name || doctor.specialization, // fallback to specialization if no name
         photo: '👨‍⚕️', // placeholder
-        available: true, // assume available for now
+        available: doctor.available ,
       })) || [];
       setDoctors(doctorsWithAvailability);
 

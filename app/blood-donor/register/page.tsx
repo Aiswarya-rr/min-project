@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Switch } from "@/components/ui/switch";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import supabase from "@/lib/supabase";
 
@@ -67,17 +68,17 @@ export default function BloodDonorRegister() {
   if (!user) return <div>Loading...</div>;
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-100 via-white to-slate-200 px-4 py-8">
-      <Card className="w-full max-w-md">
+    <div className="min-h-screen flex items-center justify-center bg-[#0a2828] px-4 py-8">
+      <Card className="w-full max-w-md shadow-xl border border-white/10 backdrop-blur-xl bg-[#0f3535]/95">
         <CardHeader>
-          <CardTitle>Register as Blood Donor</CardTitle>
+          <CardTitle className="text-white">Register as Blood Donor</CardTitle>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <Label htmlFor="bloodGroup">Blood Group *</Label>
+              <Label htmlFor="bloodGroup" className="text-white">Blood Group *</Label>
               <Select value={formData.bloodGroup} onValueChange={(value) => setFormData({ ...formData, bloodGroup: value })}>
-                <SelectTrigger>
+                <SelectTrigger className="mt-2 bg-white/10 border-white/20 text-white">
                   <SelectValue placeholder="Select blood group" />
                 </SelectTrigger>
                 <SelectContent>
@@ -89,7 +90,7 @@ export default function BloodDonorRegister() {
             </div>
 
             <div>
-              <Label htmlFor="city">City *</Label>
+              <Label htmlFor="city" className="text-white">City *</Label>
               <Input
                 id="city"
                 type="text"
@@ -97,29 +98,32 @@ export default function BloodDonorRegister() {
                 onChange={(e) => setFormData({ ...formData, city: e.target.value })}
                 placeholder="Enter your city"
                 required
+                className="mt-2 bg-white/10 border-white/20 text-white placeholder:text-white/50"
               />
             </div>
 
             <div>
-              <Label htmlFor="lastDonated">Last Donated Date (optional)</Label>
+              <Label htmlFor="lastDonated" className="text-white">Last Donated Date (optional)</Label>
               <Input
                 id="lastDonated"
                 type="date"
                 value={formData.lastDonated}
                 onChange={(e) => setFormData({ ...formData, lastDonated: e.target.value })}
+                className="mt-2 bg-white/10 border-white/20 text-white"
               />
             </div>
 
             <div className="flex items-center space-x-2">
-              <Checkbox
+              <Switch
                 id="available"
                 checked={formData.available}
                 onCheckedChange={(checked: boolean) => setFormData({ ...formData, available: checked })}
+                className="data-[state=checked]:bg-red-500 data-[state=unchecked]:bg-gray-600"
               />
-              <Label htmlFor="available">Available to donate now</Label>
+              <Label htmlFor="available" className="text-white">Available to donate now</Label>
             </div>
 
-            <Button type="submit" disabled={loading} className="w-full">
+            <Button type="submit" disabled={loading} className="w-full bg-red-500 hover:bg-red-600 text-white">
               {loading ? 'Registering...' : 'Register'}
             </Button>
           </form>

@@ -42,7 +42,9 @@ export default function RootLayout({
           headerUserNav={<UserNavWrapper />}
           breadcrumbItems={{ items: adminBreadcrumb }}
           > */}
-          {children}
+          <div className="pt-20">
+            {children}
+          </div>
         {/* </SidebarComponent>  */}
         <Toaster position="bottom-right"/>
         <BloodDonationCard />

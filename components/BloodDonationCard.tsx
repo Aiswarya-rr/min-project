@@ -1,9 +1,13 @@
 "use client"
-import { Heart } from 'lucide-react';
+import { Heart, X } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import { useState } from 'react';
 
 export function BloodDonationCard() {
   const router = useRouter();
+  const [isVisible, setIsVisible] = useState(false);
+
+  if (!isVisible) return null;
 
   return (
     <div className="fixed bottom-8 left-8 z-40 animate-bounce">
@@ -12,6 +16,15 @@ export function BloodDonationCard() {
         <div className="absolute -inset-1 bg-gradient-to-br from-red-500 to-pink-500 rounded-2xl blur opacity-20"></div>
 
         <div className="relative">
+          {/* Close Button */}
+          <button
+            onClick={() => setIsVisible(false)}
+            className="absolute top-2 right-2 w-6 h-6 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors"
+            aria-label="Close donation card"
+          >
+            <X className="w-4 h-4 text-white" />
+          </button>
+
           {/* Icon */}
           <div className="w-14 h-14 rounded-full bg-gradient-to-br from-red-500 to-pink-600 flex items-center justify-center mb-4 shadow-lg shadow-red-500/50">
             <Heart className="w-7 h-7 text-white fill-white animate-pulse" />

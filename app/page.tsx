@@ -3,10 +3,19 @@
 import { Calendar, Users } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { Chatbot } from "@/components/Chatbot";
+import { AuthService } from "@/app/backend/auth.service";
+import { useEffect } from 'react';
 
 export default function Home() {
   const router = useRouter();
-
+  const authService = new AuthService();
+  useEffect( ()=>{
+    authService.getCurrentUserEmail().then((email) => {
+      if (!email) {
+        router.push('/login');
+      }
+    });
+  },[])
   return (
     <>
       <section className="relative pt-32 pb-40 px-6 min-h-screen">
@@ -41,14 +50,6 @@ export default function Home() {
                   <span>Book Appointment</span>
                 </span>
                 <div className="absolute inset-0 bg-gradient-to-r from-[#f59e0b] to-[#fbbf24] opacity-0 group-hover:opacity-100 transition-opacity"></div>
-              </button>
-
-              <button
-                onClick={() => router.push('/find-donors')}
-                className="px-8 py-4 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 text-white font-semibold hover:bg-white/20 transition-all duration-300 flex items-center space-x-2"
-              >
-                <Users className="w-5 h-5" />
-                <span>Find Doctors</span>
               </button>
             </div>
           </div>

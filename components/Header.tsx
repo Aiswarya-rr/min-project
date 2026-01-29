@@ -1,12 +1,30 @@
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Bell, User, FileText, Calendar, LogOut, Settings } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import { AuthService } from '@/app/backend/auth.service';
+import { toast } from 'sonner';
 
 export function Header() {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const router = useRouter();
+  const [userProfile, setUserProfile] = useState<{fullName: string | null, email: string | null} | null>(null);
+  const [userId, setUserId] = useState<string | null>(null);
+
+  const handleLogout = async () => {
+    const authService = new AuthService();
+    await authService.logout();
+    toast.success("Logout successful");
+    router.push('/login');
+    setIsDropdownOpen(false);
+  };
+
+  useEffect(() => {
+    const authService = new AuthService();
+    authService.getCurrentUserProfile().then(setUserProfile);
+    authService.getCurrentUserId().then(setUserId);
+  }, []);
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-[#0a2828]/80 backdrop-blur-lg border-b border-white/10">
@@ -28,9 +46,7 @@ export function Header() {
           <a href="/" className="text-white/90 hover:text-white transition-colors">
             Home
           </a>
-          <a href="/appointments" className="text-white/90 hover:text-white transition-colors">
-            Doctors
-          </a>
+        
           <a href="#" className="text-white/90 hover:text-white transition-colors">
             Services
           </a>
@@ -40,9 +56,7 @@ export function Header() {
           <a href="/blood-donor/register" className="text-white/90 hover:text-white transition-colors">
             Blood Donation
           </a>
-          <a href="#" className="text-white/90 hover:text-white transition-colors">
-            Contact
-          </a>
+          
         </nav>
 
         {/* Right Section */}
@@ -68,11 +82,16 @@ export function Header() {
             {isDropdownOpen && (
               <div className="absolute right-0 mt-2 w-56 bg-[#0f3535]/95 backdrop-blur-xl border border-white/10 rounded-xl shadow-2xl overflow-hidden">
                 <div className="p-4 border-b border-white/10">
-                  <p className="text-white font-medium">John Doe</p>
-                  <p className="text-white/60 text-sm">john.doe@email.com</p>
+                  <p className="text-white font-medium">{userProfile?.fullName || "User"}</p>
+                  <p className="text-white/60 text-sm">{userProfile?.email || "user@example.com"}</p>
                 </div>
                 <div className="py-2">
-                  <button className="w-full px-4 py-3 flex items-center space-x-3 hover:bg-white/5 transition-colors text-white/90">
+                  <button
+                    onClick={() => {
+                      if (userId) router.push(`/profile/${userId}`);
+                      setIsDropdownOpen(false);
+                    }}
+                    className="w-full px-4 py-3 flex items-center space-x-3 hover:bg-white/5 transition-colors text-white/90">
                     <Settings className="w-5 h-5" />
                     <span>Edit Profile</span>
                   </button>
@@ -96,7 +115,9 @@ export function Header() {
                     <Calendar className="w-5 h-5" />
                     <span>My Appointments</span>
                   </button>
-                  <button className="w-full px-4 py-3 flex items-center space-x-3 hover:bg-white/5 transition-colors text-red-400">
+                  <button
+                    onClick={handleLogout}
+                    className="w-full px-4 py-3 flex items-center space-x-3 hover:bg-white/5 transition-colors text-red-400">
                     <LogOut className="w-5 h-5" />
                     <span>Logout</span>
                   </button>

@@ -2,6 +2,7 @@
 import { toast } from "sonner";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -63,20 +64,20 @@ const SignUpForm = () => {
   
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-100 via-white to-slate-200 px-4 py-8">
-      <Card className="w-full max-w-md shadow-xl border border-muted/30 animate-fade-in">
+    <div className="min-h-screen flex items-center justify-center bg-[#0a2828] px-4 py-8">
+      <Card className="w-full max-w-md shadow-xl border border-white/10 backdrop-blur-xl bg-[#0f3535]/95 animate-fade-in">
         <CardHeader className="text-center space-y-1">
-          <CardTitle className="text-2xl font-semibold tracking-tight">
+          <CardTitle className="text-2xl font-semibold tracking-tight text-white">
             Create your account
           </CardTitle>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-white/70">
             Enter your email and password to sign up
           </p>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-5">
             <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email" className="text-white">Email</Label>
               <Input
                 id="email"
                 name="email"
@@ -84,12 +85,12 @@ const SignUpForm = () => {
                 placeholder="example@domain.com"
                 value={formData.email}
                 onChange={handleChange}
-                className="focus-visible:ring-2 focus-visible:ring-primary"
+                className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
               />
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
+              <Label htmlFor="password" className="text-white">Password</Label>
               <Input
                 id="password"
                 name="password"
@@ -97,11 +98,12 @@ const SignUpForm = () => {
                 placeholder="••••••••"
                 value={formData.password}
                 onChange={handleChange}
+                className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
               />
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="confirmPassword">Confirm Password</Label>
+              <Label htmlFor="confirmPassword" className="text-white">Confirm Password</Label>
               <Input
                 id="confirmPassword"
                 name="confirmPassword"
@@ -109,18 +111,23 @@ const SignUpForm = () => {
                 placeholder="••••••••"
                 value={formData.confirmPassword}
                 onChange={handleChange}
+                className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
               />
             </div>
             
             <Button
               type="submit"
-              className="w-full cursor-pointer"
+              className="w-full cursor-pointer bg-yellow-500 hover:bg-yellow-600 text-white"
               disabled={isLoading}
               
             >
               {isLoading && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
               Sign Up
             </Button>
+
+            <p className="text-center text-sm text-white/70">
+              Already have an account? <Link href="/login" className="text-yellow-400 hover:underline">Log in</Link>
+            </p>
 
             {error && (
               <p className="text-sm text-red-500 text-center">{error}</p>
