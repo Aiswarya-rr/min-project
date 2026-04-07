@@ -6,7 +6,6 @@ import Image from "next/image";
 import { adminBreadcrumb, adminNavigation } from "@/components/ui/navigation";
 import { UserNavWrapper } from "@/components/sidebar/user-nav-wrapper";
 import { Toaster } from "sonner";
-import { BloodDonationCard } from "@/components/BloodDonationCard";
 import { Header } from "@/components/Header";
 import GlowCursor from "@/components/CursorGlow";
 
@@ -47,7 +46,6 @@ export default function RootLayout({
           </div>
         {/* </SidebarComponent>  */}
         <Toaster position="bottom-right"/>
-        <BloodDonationCard />
         <Header />
         <GlowCursor />
       </body>

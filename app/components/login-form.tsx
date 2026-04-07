@@ -50,12 +50,14 @@ const LoginForm = () => {
 
       const { data: profile, error: profileError } = await supabase
         .from('profiles')
-        .select('full_name')
+        .select('full_name, role')
         .eq('id', user.id)
         .single();
 
       if (profileError || !profile || !profile.full_name) {
         router.push('/complete-profile');
+      } else if (profile.role === 'doctor') {
+        router.push('/doctor');
       } else {
         router.push('/');
       }

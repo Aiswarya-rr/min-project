@@ -24,6 +24,12 @@ interface Appointment {
   slot_time: string;
   status: string;
   doctors: Doctor;
+  live_queue?: {
+    id: string;
+    queue_number: number;
+    status: string;
+    updated_at?: string;
+  } | null;
 }
 
 export default function MyAppointmentsPage() {
@@ -45,7 +51,27 @@ export default function MyAppointmentsPage() {
         .from('appointments')
         .select('*, doctors(*)')
         .eq('patient_id', user.id);
-      setAppointments(userAppointments || []);
+
+      const appointmentList = userAppointments || [];
+      const appointmentIds = appointmentList.map((appointment) => appointment.id);
+
+      const { data: queueData } = appointmentIds.length
+        ? await supabase
+            .from('live_queue')
+            .select('id, appointment_id, queue_number, status, updated_at')
+            .in('appointment_id', appointmentIds)
+        : { data: [] };
+
+      const queueMap = new Map(
+        (queueData || []).map((queueItem: any) => [queueItem.appointment_id, queueItem])
+      );
+
+      setAppointments(
+        appointmentList.map((appointment) => ({
+          ...appointment,
+          live_queue: queueMap.get(appointment.id) || null,
+        }))
+      );
     };
     getData();
   }, [router]);

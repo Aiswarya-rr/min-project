@@ -48,17 +48,21 @@ export default function MedicalReportsPage() {
       }
       setUser(user);
 
-      // Get medical reports - using the same logic as in profile/page.tsx
+      // Get user profile
+      const { data: profile } = await supabase.from('profiles').select('*').eq('id', user.id).single();
+      const isDoctor = profile?.role === 'doctor';
+
+      // Get medical reports - for doctors show uploaded reports, for patients show their reports
       const { data: reports } = await supabase
         .from('medical_reports')
         .select('*')
-        .eq('patient_id', user.id);
+        .eq(isDoctor ? 'doctor_id' : 'patient_id', user.id);
       
       // Transform to match the UI interface
       const transformedReports = (reports || []).map(report => ({
         id: report.id,
         reportName: report.report_name,
-        doctorName: 'Doctor', // Since doctor_name is not in the table, use placeholder or fetch from doctors
+        doctorName: isDoctor ? 'You' : 'Doctor', // For doctors, it's their uploads
         date: report.created_at,
         fileUrl: report.file_url,
       }));

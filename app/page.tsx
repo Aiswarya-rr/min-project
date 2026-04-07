@@ -5,6 +5,9 @@ import { useRouter } from 'next/navigation';
 import { Chatbot } from "@/components/Chatbot";
 import { AuthService } from "@/app/backend/auth.service";
 import { useEffect, useState } from 'react';
+import dynamic from 'next/dynamic';
+
+const BloodDonationCard = dynamic(() => import('@/components/BloodDonationCard').then(mod => mod.BloodDonationCard), { ssr: false });
 
 export default function Home() {
   const router = useRouter();
@@ -92,6 +95,7 @@ export default function Home() {
         </div>
       </section>
       <Chatbot />
+      <BloodDonationCard />
     </>
   );
 }

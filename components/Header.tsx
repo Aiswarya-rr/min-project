@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import { Bell, User, FileText, Calendar, LogOut, Settings } from 'lucide-react';
+import { Bell, User, FileText, Calendar, LogOut, Settings, Activity } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { AuthService } from '@/app/backend/auth.service';
 import { toast } from 'sonner';
@@ -114,6 +114,16 @@ export function Header() {
                   >
                     <Calendar className="w-5 h-5" />
                     <span>My Appointments</span>
+                  </button>
+                  <button
+                    onClick={() => {
+                      router.push('/live-queue');
+                      setIsDropdownOpen(false);
+                    }}
+                    className="w-full px-4 py-3 flex items-center space-x-3 hover:bg-white/5 transition-colors text-white/90"
+                  >
+                    <Activity className="w-5 h-5" />
+                    <span>Live Queue</span>
                   </button>
                   <button
                     onClick={handleLogout}

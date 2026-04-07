@@ -62,7 +62,7 @@ class BloodDonorService {
         .single();
 
       if (error) {
-        console.error("Error fetching donor:", error);
+        // No need to log error here, as it's expected when user is not registered
         return null;
       }
 
